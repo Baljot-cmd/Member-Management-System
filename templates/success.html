@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success!</title>
+    
+    <style>
+        /* Variables for colors */
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #45a049;
+            --gray-background: #f9fafb; /* Light gray background */
+            --text-color: #1f2937; /* Dark gray text */
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Basic Reset and Body Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-background);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Container for the content */
+        .success-container {
+            width: 100%;
+            max-width: 400px; /* Reduced max-width for focus */
+            text-align: center;
+        }
+
+        /* Success Card Styling */
+        .success-card {
+            background-color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border-top: 8px solid var(--primary-green);
+        }
+
+        /* Icon Styling */
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            color: var(--primary-green);
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Heading and Text */
+        .main-heading {
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 800; /* extabold */
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        
+        .message-text {
+            font-size: 1.25rem; /* xl */
+            color: #4b5563;
+            font-weight: 600; /* semibold */
+            margin-bottom: 1.5rem;
+        }
+
+        /* Countdown */
+        .countdown-text {
+            font-size: 0.875rem; /* sm */
+            color: #6b7280;
+        }
+        .countdown-number {
+            font-weight: 800;
+            color: var(--primary-green);
+            font-size: 1.125rem; /* lg */
+        }
+
+        /* Button Styling */
+        .main-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid transparent;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 9999px; /* fully rounded */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            color: white;
+            background-color: var(--primary-green);
+            transition: background-color 0.15s ease-in-out;
+            text-decoration: none;
+            margin-top: 2rem;
+        }
+        .main-button:hover {
+            background-color: var(--dark-green);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen p-4 font-sans">
+    <div class="success-container">
+        <div class="success-card">
+            
+            <!-- Icon -->
+            <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            
+            <h1 class="main-heading">Operation Successful!</h1>
+            
+            <!-- Django Messages Display -->
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message-text">{{ message }}</p>
+                {% endfor %}
+            {% else %}
+                 <p class="message-text">Your member has been processed successfully.</p>
+            {% endif %}
+            
+            <!-- Countdown Display -->
+            <p class="countdown-text">
+                You will be automatically redirected to the member list in <span id="countdown" class="countdown-number">5</span> seconds.
+            </p>
+
+            <div class="mt-8">
+                <a href="{% url 'prepapp:index' %}" class="main-button">
+                    Go to Member List Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const redirectUrl = "{% url 'prepapp:index' %}";
+        let delaySeconds = 5; // Increased from 3 to 5 seconds
+        const countdownElement = document.getElementById('countdown');
+
+        // Start countdown immediately
+        countdownElement.textContent = delaySeconds;
+        delaySeconds--;
+
+        const countdownInterval = setInterval(() => {
+            if (delaySeconds >= 0) {
+                countdownElement.textContent = delaySeconds;
+                delaySeconds--;
+            } else {
+                clearInterval(countdownInterval);
+                // Redirect after the delay
+                window.location.href = redirectUrl;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

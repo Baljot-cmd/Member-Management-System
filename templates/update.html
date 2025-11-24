@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2196F3">
+    <title>Update Member</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f5f5f5; padding: 12px; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        .form-container { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 8px; color: #333; font-weight: 600; font-size: 14px; }
+        input[type="text"], input[type="email"], input[type="tel"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; appearance: none; }
+        input:focus { outline: none; border-color: #2196F3; box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1); }
+        .error-message { color: #f44336; font-size: 13px; margin-top: 4px; }
+        .button-group { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+        .btn { padding: 14px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; text-decoration: none; display: block; text-align: center; transition: background-color 0.3s; }
+        .btn-submit { background-color: #2196F3; color: white; }
+        .btn-submit:active { background-color: #0b7dda; }
+        .btn-cancel { background-color: #757575; color: white; }
+        .btn-cancel:active { background-color: #616161; }
+        p { margin-bottom: 15px; }
+        @media (min-width: 768px) {
+            body { padding: 20px; }
+            .button-group { flex-direction: row; }
+            .btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Update Member</h1>
+        <div class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            
+            <!-- Method 1: Using {{form.field_name}} pattern -->
+            <div class="form-group">
+                <label for="id_firstname">First Name:</label>
+                {{ form.firstname }}
+                {% if form.firstname.errors %}
+                    <div class="error-message">{{ form.firstname.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_lastname">Last Name:</label>
+                {{ form.lastname }}
+                {% if form.lastname.errors %}
+                    <div class="error-message">{{ form.lastname.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_email">Email:</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="error-message">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_Phone">Phone:</label>
+                {{ form.Phone }}
+                {% if form.Phone.errors %}
+                    <div class="error-message">{{ form.Phone.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <!-- Method 2: Using {{form.as_p}} - Alternative approach -->
+            <!-- Uncomment the line below to use form.as_p instead of individual fields -->
+            <!-- {{ form.as_p }} -->
+            
+            <div class="button-group">
+                <button type="submit" class="btn btn-submit">Update Member</button>
+                <a href="{% url 'prepapp:index' %}" class="btn btn-cancel">Cancel</a>
+            </div>
+        </form>
+        </div>
+    </div>
+</body>
+</html>
